@@ -34,3 +34,11 @@ data/
 
 # Next.js otomatik ajan dosyaları
 frontend/AGENTS.md
+
+# Android derleme çıktıları
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.apk
+*.aab

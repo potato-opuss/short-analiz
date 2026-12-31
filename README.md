@@ -23,6 +23,27 @@ Durdurmak için `Ctrl+C`, temizlemek için `docker compose down`; indirilen mode
 
 > İpucu: İlk denemede daha hızlı sonuç için `.env` içinde `WHISPER_MODEL=tiny` veya `base` seçilebilir. Varsayılan `small`, Türkçe için daha dengelidir. CPU'da rahat çalışma için en az 6 GB boş RAM önerilir.
 
+## Android APK
+
+Depoda `android/` altında küçük bir Android kabuğu vardır. Bu APK analizi kendi içinde yapmaz; arayüzü WebView içinde açar ve sunucuda çalışan uygulamaya bağlanır. Analiz için Whisper, PaddleOCR ve FFmpeg gerektiğinden arka uç telefonda değil, Docker çalışan bir bilgisayarda veya sunucuda çalışmalıdır.
+
+APK'yı GitHub'daki **Releases** bölümünden indirebilir (`short-analiz.apk`) veya kendin derleyebilirsin:
+
+```bash
+cd android
+./gradlew :app:assembleDebug
+# Çıktı: app/build/outputs/apk/debug/app-debug.apk
+```
+
+Kullanım:
+
+1. Bilgisayarda `docker compose up --build` çalıştır.
+2. Telefon ile bilgisayar aynı ağda olsun.
+3. APK'yı aç, sunucu adresini gir: `http://<bilgisayarın-ip-adresi>:3000` (örnek: `http://192.168.1.10:3000`).
+4. Videoyu seçmek için telefonun dosya/galeri seçicisi açılır. **Sunucu** düğmesiyle adresi sonradan değiştirebilirsin.
+
+Adres telefonda saklanır; sağlayıcı API anahtarları yalnızca oturum boyunca WebView içinde tutulur, APK'da gömülü anahtar yoktur.
+
 ## Nasıl çalışır?
 
 1. Videoyu yükle veya örnek senaryoyu aç. Analiz sürerken her aşama (FFprobe, ses ayırma, konuşma tanıma, sahne kesme, OCR, ölçümler, sentez, yapay zekâ) ayrı ayrı gösterilir.
@@ -163,6 +184,7 @@ short-analiz/
 │  │  ├─ pipeline/          # medya, ses, transkript, OCR, sahne, görüntü, sentez
 │  │  └─ providers/         # ortak sağlayıcı arayüzü + OpenAI/Anthropic/Google
 │  └─ tests/
+├─ android/                # WebView tabanlı APK kabuğu (Kotlin, Gradle)
 └─ frontend/
    ├─ Dockerfile
    ├─ app/                  # sayfa, düzen, /api proxy rotası
