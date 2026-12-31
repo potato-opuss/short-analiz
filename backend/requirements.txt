@@ -1,0 +1,21 @@
+# Web API
+fastapi==0.170.8
+uvicorn[standard]==0.58.0
+python-multipart==0.0.37
+httpx==0.29.0
+pydantic==2.14.4
+
+# Görüntü ve ses ölçümleri
+numpy>=2.0,<2.4
+opencv-python==4.10.0.84
+opencv-contrib-python==4.10.0.84
+
+# Yerel konuşma tanıma (kelime zaman damgalı)
+faster-whisper==1.2.1
+
+# Sahne kesme tespiti
+scenedetect==0.7.4
+
+# Ekran yazısı ve altyazı okuma
+paddlepaddle==3.3.1
+paddleocr==3.8.0

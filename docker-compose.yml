@@ -1,0 +1,68 @@
+name: short-analiz
+
+services:
+  backend:
+    build:
+      context: ./backend
+    init: true
+    restart: unless-stopped
+    environment:
+      DATA_DIR: /app/data
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-250}
+      MAX_WORKERS: ${MAX_WORKERS:-2}
+      JOB_TTL_SECONDS: ${JOB_TTL_SECONDS:-3600}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000}
+      WHISPER_MODEL: ${WHISPER_MODEL:-small}
+      WHISPER_DEVICE: ${WHISPER_DEVICE:-cpu}
+      WHISPER_COMPUTE_TYPE: ${WHISPER_COMPUTE_TYPE:-int8}
+      WHISPER_LANGUAGE: ${WHISPER_LANGUAGE:-}
+      WHISPER_CACHE_DIR: /home/appuser/.cache/whisper
+      OCR_LANG: ${OCR_LANG:-latin}
+      OCR_SAMPLE_FPS: ${OCR_SAMPLE_FPS:-2.0}
+      OCR_MAX_FRAMES: ${OCR_MAX_FRAMES:-180}
+      AI_TIMEOUT_SECONDS: ${AI_TIMEOUT_SECONDS:-120}
+      AI_MAX_FRAMES: ${AI_MAX_FRAMES:-12}
+      GOOGLE_VIDEO_MAX_MB: ${GOOGLE_VIDEO_MAX_MB:-13}
+    ports:
+      - "8000:8000"
+    volumes:
+      - model_cache:/home/appuser/.cache
+      - paddlex_cache:/home/appuser/.paddlex
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=4)"
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  frontend:
+    build:
+      context: ./frontend
+    restart: unless-stopped
+    environment:
+      BACKEND_URL: http://backend:8000
+      PORT: 3000
+      HOSTNAME: 0.0.0.0
+    ports:
+      - "3000:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+volumes:
+  model_cache:
+  paddlex_cache:

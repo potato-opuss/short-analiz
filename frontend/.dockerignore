@@ -1,0 +1,10 @@
+node_modules/
+.next/
+out/
+coverage/
+.vitest/
+*.log
+.env
+.env.*
+tsconfig.tsbuildinfo
+AGENTS.md
