@@ -1,0 +1,36 @@
+# Bağımlılıklar
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Derleme çıktıları
+frontend/.next/
+frontend/out/
+frontend/coverage/
+frontend/next-env.d.ts
+frontend/tsconfig.tsbuildinfo
+backend/dist/
+backend/build/
+*.egg-info/
+
+# Ortam ve veri
+.env
+.env.local
+.env.*.local
+backend/data/
+backend/.cache/
+data/
+*.log
+
+# Editör / işletim sistemi
+.DS_Store
+.idea/
+.vscode/
+
+# Next.js otomatik ajan dosyaları
+frontend/AGENTS.md

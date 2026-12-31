@@ -1,0 +1,328 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: "Manrope Variable", "Manrope", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, sans-serif;
+  --font-display: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --color-ink: #07080a;
+  --color-panel: #0f1014;
+  --color-coral: #ff7a59;
+  --color-amber: #f5b942;
+  --color-mint: #63d8b6;
+  --color-lilac: #b39bff;
+  --color-danger: #ff6d6d;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #07080a;
+  --ink: #f4f1ea;
+  --muted: rgba(244, 241, 234, 0.56);
+  --hairline: rgba(255, 255, 255, 0.08);
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01" 0, "cv11" 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(245, 185, 66, 0.32);
+  color: #fff;
+}
+
+/* ---------- Sayfa arka planı ---------- */
+
+.app-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.app-backdrop::before {
+  content: "";
+  position: absolute;
+  inset: -20% -10% auto -10%;
+  height: 78vh;
+  background:
+    radial-gradient(42% 56% at 12% 22%, rgba(255, 122, 89, 0.16), transparent 70%),
+    radial-gradient(38% 50% at 86% 12%, rgba(99, 216, 182, 0.11), transparent 72%),
+    radial-gradient(32% 44% at 52% 88%, rgba(245, 185, 66, 0.1), transparent 70%);
+  filter: blur(10px);
+}
+
+.app-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(70% 60% at 50% 30%, #000 0%, transparent 100%);
+  -webkit-mask-image: radial-gradient(70% 60% at 50% 30%, #000 0%, transparent 100%);
+}
+
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- Telefon ---------- */
+
+.phone-shell {
+  position: relative;
+  width: min(342px, calc(100vw - 34px));
+  aspect-ratio: 9 / 19.3;
+  padding: 10px;
+  border-radius: 54px;
+  background: linear-gradient(
+    145deg,
+    #4a4d57 0%,
+    #1b1d23 14%,
+    #0b0c10 42%,
+    #0b0c10 58%,
+    #21232a 86%,
+    #4b4e58 100%
+  );
+  box-shadow:
+    0 60px 130px -32px rgba(0, 0, 0, 0.9),
+    0 24px 50px -24px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(255, 255, 255, 0.09),
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.07),
+    inset 0 0 0 7px rgba(0, 0, 0, 0.5);
+}
+
+.phone-shell::after {
+  content: "";
+  position: absolute;
+  inset: 16px 14px auto;
+  height: 40%;
+  border-radius: 44px 44px 0 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.phone-screen {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 44px;
+  background: #050608;
+  box-shadow: inset 0 0 0 1.5px rgba(0, 0, 0, 0.9), inset 0 0 0 2.5px rgba(255, 255, 255, 0.05);
+  isolation: isolate;
+  z-index: 1;
+}
+
+.phone-button {
+  position: absolute;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #1f2128, #52555f);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.phone-button--silent {
+  left: -3px;
+  top: 15%;
+  width: 4px;
+  height: 24px;
+}
+
+.phone-button--volup {
+  left: -3px;
+  top: 21%;
+  width: 4px;
+  height: 48px;
+}
+
+.phone-button--voldown {
+  left: -3px;
+  top: 29%;
+  width: 4px;
+  height: 48px;
+}
+
+.phone-button--power {
+  right: -3px;
+  top: 25%;
+  width: 4px;
+  height: 76px;
+  background: linear-gradient(270deg, #1f2128, #52555f);
+}
+
+.phone-island {
+  position: absolute;
+  left: 50%;
+  top: 11px;
+  z-index: 40;
+  display: flex;
+  height: 24px;
+  width: 84px;
+  transform: translateX(-50%);
+  align-items: center;
+  justify-content: flex-end;
+  border-radius: 999px;
+  background: #000;
+  padding-right: 8px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05), 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.phone-lens {
+  height: 10px;
+  width: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #3a4a6b 0%, #12151f 48%, #000 75%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.phone-grid {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 30px 30px;
+  mask-image: radial-gradient(85% 70% at 50% 46%, #000 0%, transparent 100%);
+  -webkit-mask-image: radial-gradient(85% 70% at 50% 46%, #000 0%, transparent 100%);
+}
+
+/* ---------- Paneller ---------- */
+
+.timeline-panel,
+.report-panel,
+.dialog-card {
+  backdrop-filter: blur(22px) saturate(1.1);
+  -webkit-backdrop-filter: blur(22px) saturate(1.1);
+}
+
+.report-panel,
+[data-scroll-panel] {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+}
+
+.report-panel::-webkit-scrollbar,
+.nice-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.report-panel::-webkit-scrollbar-thumb,
+.nice-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+}
+
+.report-panel::-webkit-scrollbar-track,
+.nice-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ---------- Form öğeleri ---------- */
+
+.range-mini {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff7a6d 0%, #ff9a5c 45%, #f5b942 100%);
+  outline: none;
+  cursor: pointer;
+}
+
+.range-mini::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 15px;
+  width: 15px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid #f5b942;
+  box-shadow: 0 0 0 4px rgba(245, 185, 66, 0.18), 0 2px 6px rgba(0, 0, 0, 0.5);
+  transition: transform 0.15s ease;
+}
+
+.range-mini::-webkit-slider-thumb:active {
+  transform: scale(1.12);
+}
+
+.range-mini::-moz-range-thumb {
+  height: 15px;
+  width: 15px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid #f5b942;
+  box-shadow: 0 0 0 4px rgba(245, 185, 66, 0.18);
+}
+
+.range-mini:focus-visible {
+  box-shadow: 0 0 0 2px rgba(245, 185, 66, 0.55);
+}
+
+.model-list {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+  overflow-y: auto;
+}
+
+.model-list option {
+  padding: 7px 8px;
+  border-radius: 8px;
+  color: rgba(255, 255, 255, 0.76);
+  background: transparent;
+  cursor: pointer;
+}
+
+.model-list option:checked {
+  background: rgba(245, 185, 66, 0.18);
+  color: #ffe0a3;
+}
+
+/* ---------- Hareket tercihleri ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Yazdırma ---------- */
+
+@media print {
+  .app-backdrop,
+  .grain {
+    display: none;
+  }
+}
